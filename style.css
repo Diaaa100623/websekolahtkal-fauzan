@@ -1,0 +1,228 @@
+:root {
+  --primary: #16a34a;
+  --primary-dark: #15803d;
+  --primary-soft: #dcfce7;
+  --accent: #f59e0b;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: background 0.35s ease;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Fredoka', sans-serif;
+}
+
+.font-arabic {
+  font-family: 'Amiri', serif;
+}
+
+/* Background Berbeda di Setiap Halaman */
+.page-bg-beranda {
+  background: linear-gradient(135deg, #bbf7d0 0%, #86efac 55%, #a7f3d0 100%);
+}
+
+.page-bg-semester1 {
+  background: linear-gradient(135deg, #a7f3d0 0%, #86efac 55%, #bbf7d0 100%);
+}
+
+.page-bg-semester2 {
+  background: linear-gradient(135deg, #bbf7d0 0%, #a7f3d0 55%, #86efac 100%);
+}
+
+.page-bg-game {
+  background: linear-gradient(135deg, #86efac 0%, #a7f3d0 55%, #bbf7d0 100%);
+}
+
+.page-bg-ppdb {
+  background: linear-gradient(135deg, #bbf7d0 0%, #86efac 55%, #a7f3d0 100%);
+}
+
+.page-bg-riwayat {
+  background: linear-gradient(135deg, #a7f3d0 0%, #bbf7d0 55%, #86efac 100%);
+}
+
+.page-bg-profil {
+  background: linear-gradient(135deg, #86efac 0%, #bbf7d0 55%, #a7f3d0 100%);
+}
+
+.page-bg-galeri {
+  background: linear-gradient(135deg, #a7f3d0 0%, #86efac 55%, #bbf7d0 100%);
+}
+
+.page-bg-admin {
+  background: linear-gradient(135deg, #86efac 0%, #a7f3d0 55%, #bbf7d0 100%);
+}
+
+/* Preset Background Alternatif */
+.bg-theme-mint {
+  background: linear-gradient(135deg, #bbf7d0 0%, #86efac 55%, #a7f3d0 100%);
+}
+
+.bg-theme-forest {
+  background: linear-gradient(135deg, #86efac 0%, #6ee7b7 55%, #4ade80 100%);
+}
+
+.bg-theme-nature {
+  background-color: #bbf7d0;
+  background-image: radial-gradient(#22c55e 1.25px, transparent 1.25px), radial-gradient(#4ade80 1.25px, #bbf7d0 1.25px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+}
+
+.bg-theme-sunshine {
+  background: linear-gradient(135deg, #a7f3d0 0%, #86efac 55%, #bbf7d0 100%);
+}
+
+/* Navbar, Header & Kartu Bernuansa Hijau Lembut */
+header,
+header.glass-card,
+footer.glass-card,
+.glass-card {
+  background: #dcfce7 !important;
+  background-color: #dcfce7 !important;
+  backdrop-filter: blur(10px);
+  border-color: rgba(22, 163, 74, 0.35) !important;
+}
+
+/* Papan / baris menu navbar bernuansa hijau lembut */
+header nav,
+header .flex.items-center.gap-1,
+header .flex.items-center.gap-2,
+header .flex.flex-wrap,
+header button:not(.nav-active) {
+  background-color: #dcfce7 !important;
+}
+
+/* Kotak di area konten bernuansa hijau lembut */
+main .rounded-xl,
+main .rounded-2xl,
+main .rounded-3xl,
+main [class*="bg-white"],
+main [class*="bg-slate-"],
+main [class*="bg-emerald-"] {
+  background-color: #dcfce7 !important;
+}
+
+/* Jangan timpa background-color jika elemen memakai gambar latar inline */
+main [style*="url("] {
+  background-color: transparent !important;
+}
+
+/* Kotak "Kegiatan Anak" di dalam kartu materi diberi hijau sedikit lebih segar */
+main .rounded-xl {
+  background-color: #bbf7d0 !important;
+}
+
+/* Kembalikan kontras tombol aksi utama & badge agar teks selalu jelas */
+main button[class*="bg-emerald-600"],
+main button[class*="bg-emerald-700"],
+main button[class*="bg-green-600"],
+main button[class*="bg-green-700"],
+main a[class*="bg-emerald-600"],
+main a[class*="bg-green-600"] {
+  background-color: #15803d !important;
+  color: #ffffff !important;
+}
+
+main button[class*="bg-emerald-600"] *,
+main button[class*="bg-emerald-700"] *,
+main button[class*="bg-green-600"] *,
+main button[class*="bg-green-700"] *,
+main a[class*="bg-emerald-600"] *,
+main a[class*="bg-green-600"] * {
+  color: #ffffff !important;
+}
+
+/* Badge / label kapsul agar kontras dan mudah dibaca */
+main [class*="rounded-full"][class*="bg-emerald-"],
+main [class*="rounded-full"][class*="bg-green-"] {
+  background-color: #16a34a !important;
+  color: #ffffff !important;
+}
+
+main [class*="rounded-full"][class*="bg-emerald-"] *,
+main [class*="rounded-full"][class*="bg-green-"] * {
+  color: #ffffff !important;
+}
+
+/* Teks utama & deskripsi pada kartu tetap gelap dan kontras */
+main h1,
+main h2,
+main h3,
+main p {
+  color: #064e3b;
+}
+
+/* Bingkai foto utuh tanpa terpotong + dukungan posisi & zoom per foto */
+.photo-frame-safe {
+  background-color: #bbf7d0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.photo-frame-safe img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.25s ease;
+}
+
+.nav-active {
+  background-color: #16a34a !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #dcfce7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4ade80;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #16a34a;
+}
+
+/* Pusatkan konten utama teks & tombol di bagian hero Beranda */
+main section.rounded-3xl .max-w-2xl,
+main section.rounded-2xl .max-w-2xl,
+main section.rounded-3xl > div:not([class*="absolute"]),
+main section.rounded-2xl > div:not([class*="absolute"]),
+main > div > section > div:not([class*="absolute"]) {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+main h1 {
+  text-align: center !important;
+}
+
+main h1 + p,
+main h1 ~ p {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+main h1 + div,
+main h1 ~ div {
+  justify-content: center !important;
+}

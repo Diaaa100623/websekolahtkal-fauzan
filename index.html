@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TK AL-FAUZAN — Bermain, Belajar &amp; Berakhlak Mulia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet" />
+ <link rel="stylesheet" href="style.css?v=6" />
+</head>
+<body id="app-body" class="page-bg-beranda min-h-screen text-slate-800 flex flex-col pb-24">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 glass-card shadow-sm border-b border-emerald-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Baris Atas: Logo/Identitas Kiri & Profil Akun Kanan -->
+      <div class="flex items-center justify-between h-16 border-b border-emerald-100/90">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="navigate('beranda')">
+          <div id="nav-logo-container" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-700 flex items-center justify-center text-white text-2xl shadow-md overflow-hidden border border-emerald-300">
+            🌱
+          </div>
+          <div>
+            <span id="nav-school-name" class="font-display text-xl font-bold text-emerald-900 tracking-wide block leading-none">TK AL-FAUZAN</span>
+            <span class="text-xs font-medium text-emerald-700">Cerdas • Ceria • Berakhlak</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <button type="button" onclick="navigate('admin')" id="quick-admin-chip" class="hidden md:inline-flex items-center gap-1.5 bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 px-3 py-1 rounded-full text-xs font-bold transition">
+            <span>🛡️ Mode Admin Aktif</span>
+          </button>
+
+          <button type="button" onclick="openAccountModal()" class="flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1.5 rounded-full transition">
+            <img id="header-avatar" src="" alt="Avatar" class="w-8 h-8 rounded-full object-cover object-top border-2 border-emerald-500 bg-white" />
+            <div class="text-left hidden sm:block pr-1">
+              <div id="header-username" class="text-xs font-bold text-emerald-950 leading-tight">Tamu / Siswa</div>
+              <div id="header-role" class="text-[10px] font-semibold text-emerald-700 leading-tight">Klik untuk Akun</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-emerald-100 text-emerald-800 hover:bg-emerald-200" aria-label="Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Baris Bawah: Navigasi Halaman Terpusat -->
+      <nav class="hidden lg:flex items-center justify-center flex-wrap gap-1.5 py-2.5" id="desktop-nav" aria-label="Navigasi Utama">
+        <button type="button" onclick="navigate('beranda')" data-page="beranda" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold text-emerald-950 hover:bg-emerald-100 transition">Beranda</button>
+        <button type="button" onclick="navigate('semester1')" data-page="semester1" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold text-emerald-950 hover:bg-emerald-100 transition">Semester 1</button>
+        <button type="button" onclick="navigate('semester2')" data-page="semester2" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold text-emerald-950 hover:bg-emerald-100 transition">Semester 2</button>
+        <button type="button" onclick="navigate('game')" data-page="game" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold text-emerald-950 hover:bg-emerald-100 transition">🎮 Zona Game</button>
+        <button type="button" onclick="navigate('ppdb')" data-page="ppdb" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold text-emerald-950 hover:bg-emerald-100 transition">PPDB</button>
+        <button type="button" onclick="navigate('riwayat')" data-page="riwayat" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold text-emerald-950 hover:bg-emerald-100 transition">🧾 Riwayat</button>
+        <button type="button" onclick="navigate('profil')" data-page="profil" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold text-emerald-950 hover:bg-emerald-100 transition">Profil Sekolah</button>
+        <button type="button" onclick="navigate('galeri')" data-page="galeri" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold text-emerald-950 hover:bg-emerald-100 transition">Galeri</button>
+        <button type="button" id="nav-admin-btn" onclick="navigate('admin')" data-page="admin" class="nav-btn hidden px-3.5 py-1.5 rounded-xl text-sm font-semibold text-amber-950 bg-amber-100 hover:bg-amber-200 transition">⚙️ Panel Admin</button>
+      </nav>
+
+      <!-- Mobile Dropdown Nav -->
+      <div id="mobile-nav" class="hidden lg:hidden py-3 flex flex-wrap justify-center gap-1.5" aria-label="Navigasi Mobile">
+        <button type="button" onclick="navigate('beranda'); toggleMobileMenu()" data-page="beranda" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-950 bg-emerald-50">Beranda</button>
+        <button type="button" onclick="navigate('semester1'); toggleMobileMenu()" data-page="semester1" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-950 bg-emerald-50">Semester 1</button>
+        <button type="button" onclick="navigate('semester2'); toggleMobileMenu()" data-page="semester2" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-950 bg-emerald-50">Semester 2</button>
+        <button type="button" onclick="navigate('game'); toggleMobileMenu()" data-page="game" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-950 bg-emerald-50">🎮 Zona Game</button>
+        <button type="button" onclick="navigate('ppdb'); toggleMobileMenu()" data-page="ppdb" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-950 bg-emerald-50">PPDB</button>
+        <button type="button" onclick="navigate('riwayat'); toggleMobileMenu()" data-page="riwayat" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-950 bg-emerald-50">🧾 Riwayat</button>
+        <button type="button" onclick="navigate('profil'); toggleMobileMenu()" data-page="profil" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-950 bg-emerald-50">Profil Sekolah</button>
+        <button type="button" onclick="navigate('galeri'); toggleMobileMenu()" data-page="galeri" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-950 bg-emerald-50">Galeri</button>
+        <button type="button" id="mobile-admin-btn" onclick="navigate('admin'); toggleMobileMenu()" data-page="admin" class="nav-btn hidden px-3 py-1.5 rounded-xl text-xs font-semibold text-amber-950 bg-amber-100">⚙️ Panel Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main id="main-container" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8"></main>
+
+  <!-- FLOATING QUICK ACCESS BAR (MUDAH DIAKSES DI MANA SAJA) -->
+  <div class="fixed bottom-4 left-4 z-30 flex items-center gap-1.5 sm:gap-2 bg-white/95 backdrop-blur border border-emerald-200 px-2.5 sm:px-3 py-2 rounded-2xl shadow-lg">
+    <button type="button" onclick="navigate('beranda')" class="px-2.5 py-1 rounded-xl text-xs font-bold text-emerald-900 hover:bg-emerald-100 transition">🏠 Beranda</button>
+    <button type="button" onclick="navigate('game')" class="px-2.5 py-1 rounded-xl text-xs font-bold text-emerald-900 hover:bg-emerald-100 transition">🎮 Game</button>
+    <button type="button" onclick="navigate('riwayat')" class="px-2.5 py-1 rounded-xl text-xs font-bold text-emerald-900 hover:bg-emerald-100 transition">🧾 Riwayat</button>
+    <button type="button" onclick="navigate('profil')" class="px-2.5 py-1 rounded-xl text-xs font-bold text-emerald-900 hover:bg-emerald-100 transition">📍 Maps</button>
+    <button type="button" onclick="openAccountModal()" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition">👤 Akun</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="glass-card border-t border-emerald-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-emerald-950">
+      <div class="flex items-center gap-2 font-semibold">
+        <span>🌿</span>
+        <span id="footer-school-name">TK AL-FAUZAN</span>
+        <span class="text-emerald-700 font-normal">— Media Pembelajaran &amp; Portal Informasi Sekolah</span>
+      </div>
+      <div class="flex items-center gap-4 text-xs text-emerald-800">
+        <button type="button" onclick="navigate('riwayat')" class="underline hover:text-emerald-950 font-semibold">Riwayat Pendaftaran</button>
+        <span>•</span>
+        <button type="button" onclick="openAccountModal()" class="underline hover:text-emerald-950 font-semibold">Login Admin / Akun</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0" role="status" aria-live="polite">
+    <div class="bg-emerald-900 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 font-semibold text-sm">
+      <span id="toast-icon">✅</span>
+      <span id="toast-msg">Berhasil disimpan!</span>
+    </div>
+  </div>
+
+  <!-- MODAL: ACCOUNT & PROFILE AVATAR -->
+  <div id="account-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-emerald-100 relative my-8">
+      <button type="button" onclick="closeModal('account-modal')" aria-label="Tutup" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-600">✕</button>
+
+      <h3 id="account-modal-title" class="font-display text-2xl font-bold text-emerald-900 mb-1">Pengaturan Akun &amp; Profil</h3>
+      <p class="text-xs text-slate-500 mb-5">Ganti foto profil Anda atau masuk sebagai Admin untuk mengedit konten website.</p>
+
+      <div class="bg-emerald-50/80 p-4 rounded-2xl border border-emerald-200 mb-5">
+        <div class="flex items-center gap-4 mb-3">
+          <img id="modal-avatar-preview" src="" alt="Avatar Preview" class="w-16 h-16 rounded-full object-cover object-top border-4 border-emerald-500 bg-white shadow" />
+          <div class="flex-1">
+            <label for="account-display-name" class="block text-xs font-bold text-emerald-950 mb-1">Nama Tampilan Akun</label>
+            <input id="account-display-name" type="text" class="w-full px-3 py-1.5 rounded-xl border border-emerald-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label for="avatar-file-input" class="block text-xs font-bold text-emerald-950">Ganti Foto Profil (Upload dari Perangkat):</label>
+          <input type="file" id="avatar-file-input" accept="image/*" onchange="handleAvatarUpload(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-600 file:text-white hover:file:bg-emerald-700 cursor-pointer" />
+          <div class="pt-1">
+            <span class="text-[11px] font-semibold text-emerald-900 block mb-1.5">Atau pilih avatar karakter:</span>
+            <div class="flex flex-wrap gap-2" id="preset-avatars"></div>
+          </div>
+          <button type="button" onclick="saveAccountProfile()" class="w-full mt-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-xl text-xs transition shadow">Simpan Perubahan Profil</button>
+        </div>
+      </div>
+
+      <div id="admin-login-box" class="border-t border-slate-200 pt-4">
+        <div id="admin-logged-out-view">
+          <h4 class="font-bold text-sm text-slate-800 mb-2">🔐 Login Khusus Admin</h4>
+          <div class="space-y-2.5">
+            <input id="admin-user-input" type="text" placeholder="Username Admin" autocomplete="username" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="admin-pass-input" type="password" placeholder="Password Admin" autocomplete="current-password" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <button type="button" onclick="loginAdmin()" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-xl text-sm transition shadow">Masuk sebagai Admin</button>
+          </div>
+        </div>
+
+        <div id="admin-logged-in-view" class="hidden text-center space-y-3">
+          <div class="bg-amber-50 border border-amber-200 text-amber-950 p-3 rounded-xl text-xs font-semibold">
+            Anda sedang login sebagai <b>Administrator</b>. Fitur Tambah, Ubah, Hapus &amp; Ganti Password aktif di Panel Admin.
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeModal('account-modal'); navigate('admin')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-xl text-xs">Buka Panel Admin</button>
+            <button type="button" onclick="logoutAdmin()" class="flex-1 bg-rose-500 hover:bg-rose-600 text-white font-bold py-2 rounded-xl text-xs">Keluar Admin</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: UNIVERSAL CRUD EDITOR -->
+  <div id="crud-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="crud-modal-title">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-emerald-100 relative my-8">
+      <button type="button" onclick="closeModal('crud-modal')" aria-label="Tutup" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-600">✕</button>
+      <h3 id="crud-modal-title" class="font-display text-2xl font-bold text-emerald-900 mb-4">Edit Konten</h3>
+      <form id="crud-form" onsubmit="handleCrudSubmit(event)" class="space-y-4">
+        <div id="crud-fields" class="space-y-3 max-h-[65vh] overflow-y-auto pr-1"></div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('crud-modal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow">Simpan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: LIHAT BUKTI PEMBAYARAN -->
+  <div id="proof-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="proof-modal-title">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-emerald-100 relative space-y-4 my-8">
+      <button type="button" onclick="closeModal('proof-modal')" aria-label="Tutup" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-600">✕</button>
+      <div>
+        <h3 id="proof-modal-title" class="font-display text-xl font-bold text-emerald-950">Bukti Pembayaran</h3>
+        <p id="proof-modal-sub" class="text-xs text-slate-600 mt-0.5"></p>
+      </div>
+      <div class="rounded-2xl border-2 border-emerald-200 photo-frame-safe p-2 max-h-[60vh]">
+        <img id="proof-modal-img" src="" alt="Bukti Pembayaran" class="rounded-xl max-h-[54vh]" />
+      </div>
+      <div class="flex justify-end">
+        <button type="button" onclick="closeModal('proof-modal')" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
